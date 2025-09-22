@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjab Rozgar - Job Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+
+        .header {
+            background-color: #ff9900;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        
+        .header-right a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 14px;
+        }
+
+        .navbar {
+            background-color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 15px;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+        
+        .main-content {
+            display: flex;
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            flex-direction: column;
+            width: 50px;
+            background-color: #333;
+            border-radius: 5px;
+            padding: 10px 0;
+            margin-right: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 24px;
+            margin: 10px 0;
+            text-align: center;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ff9900;
+        }
+
+        .search-container {
+            flex-grow: 1;
+            background-color: #34495e;
+            padding: 30px;
+            border-radius: 8px;
+            color: white;
+            display: flex;
+        }
+
+        .left-panel {
+            flex-grow: 1;
+            margin-right: 20px;
+        }
+        
+        .right-panel {
+            width: 300px;
+            background-color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .right-panel h3 {
+            background-color: #ff9900;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .right-panel form {
+            margin-top: 20px;
+        }
+        
+        .right-panel input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        .right-panel button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ff9900;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .right-panel button:hover {
+            background-color: #e68a00;
+        }
+        
+        .login-links {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .login-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+        
+        .search-form h2 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .search-grid select, .search-grid input {
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .search-grid select {
+            color: #555;
+        }
+        
+        .search-title-input {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: none;
+            box-sizing: border-box;
+        }
+        
+        .search-button {
+            background-color: #ff9900;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-button:hover {
+            background-color: #e68a00;
+        }
+        
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            margin: 0;
+            color: #3498db;
+        }
+        
+        .stat-card p {
+            font-size: 14px;
+            margin-top: 5px;
+            color: #555;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            .right-panel {
+                width: 100%;
+                margin-top: 20px;
+            }
+            .search-container {
+                flex-direction: column;
+            }
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+            .social-icons {
+                flex-direction: row;
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+            .social-icons a {
+                margin: 0 10px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-left">
+            <a href="#">English | ਪੰਜਾਬੀ | हिंदी</a>
+            <a href="#">A+</a>
+            <a href="#">A-</a>
+            <a href="#">A</a>
+            <a href="#">FAQs</a>
+        </div>
+        <div class="header-right">
+            <a href="#">User Manuals</a>
+            <a href="#">Screen Reader</a>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="logo">
+            <img src="https://pgrkam.com/favicon.ico" alt="Govt. of Punjab Logo">
+            <span>Department of Employment Generation<br>Skill Development & Training - Govt. Of Punjab, India</span>
+        </div>
+        <div style="flex-grow: 1;"></div>
+        <div class="navbar-links">
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <div class="search-container">
+            <div class="left-panel">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0-eZMPTn2Aq28lV6lMZVFGf_WJesF5ynKZcNSIFpNJHhi50hNf8x5ByGhNz8SwAG0uI8&usqp=CAU" alt="Punjab Rozgar Map" style="display: block; margin: 0 auto 20px;">
+                <h2>Fill out the form below to search Jobs</h2>
+                <div class="search-grid">
+                    <select><option>Select Job type</option></select>
+                    <select><option>Select Qualification</option></select>
+                    <input type="text" placeholder="Experience upto (in years)">
+                    <input type="text" placeholder="Place Of Posting">
+                </div>
+                <div style="text-align: center; margin: 15px 0; color: #aaa;">— OR —</div>
+                <input type="text" class="search-title-input" placeholder="Enter Job Title or Organization Name">
+                <button class="search-button">Search Jobs</button>
+                <div style="margin-top: 15px; color: #ccc; font-size: 14px;">What type of job are you looking for? <a href="#" style="color: #ff9900; text-decoration: none;">Tell Us</a></div>
+
+                <div class="stats-section">
+                    <div class="stat-card">
+                        <h3>19636</h3>
+                        <p>Available Govt. Jobs</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>2292</h3>
+                        <p>Available Private Jobs</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>2211493</h3>
+                        <p>Registered Job Seekers</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>20295</h3>
+                        <p>Registered Employers</p>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <h3>REGISTRATION <sup><small style="color: yellow;">FREE</small></sup></h3>
+                <div style="text-align: center; margin: 15px 0; color: #666;">— OR —</div>
+                <form id="loginForm">
+                    <input type="text" id="username" placeholder="Enter username">
+                    <input type="password" id="password" placeholder="Enter password">
+                    <a href="#" class="login-links" style="float: left;">Forgot password |</a>
+                    <a href="#" class="login-links" style="float: right;">Login using OTP</a>
+                    <div style="clear: both;"></div>
+                    <button type="submit" style="margin-top: 20px;">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevents the form from submitting and reloading the page
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Example of a simple client-side check
+            if (username === 'admin' && password === 'password123') {
+                alert('Login successful!');
+                // You can redirect to another page here:
+                // window.location.href = '/dashboard.html';
+            } else {
+                alert('Invalid username or password. Please try again.');
+            }
+        });
+    </script>
+
+</body>
+</html>
